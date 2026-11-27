@@ -1,0 +1,17 @@
+{
+  "name": "LabQueue Desktop",
+  "short_name": "LabQueue",
+  "description": "Real-time lab practicum queue with QR Desk Mapping, 60s Socratic Hint AI, and Spatial-Semantic TA Floor Map.",
+  "start_url": "/pc/B4",
+  "display": "standalone",
+  "background_color": "#fafafa",
+  "theme_color": "#09090b",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
