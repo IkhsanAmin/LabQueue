@@ -5,7 +5,7 @@ Full-stack real-time practicum queue management and TA triage platform built by 
 ## Tech Stack
 - **Frontend:** Next.js 16 (App Router), TypeScript, Tailwind CSS v4, shadcn/ui, React Bits (`motion/react`), `qrcode.react`, `laravel-echo`, PWA (`manifest.webmanifest`)
 - **Backend:** Laravel 13, MySQL, Laravel Reverb (WebSockets)
-- **AI Engine:** Google Gemini API (`gemini-2.5-flash` with strict 4s SLA timeout fallback, `text-embedding-004` for semantic vectors)
+- **AI Engine:** Google Gemini API (`gemini-3.5-flash-lite` with strict 4s SLA timeout fallback, `text-embedding-02` for semantic vectors)
 
 ## Completed Semifinal MVP Scope (4 Core Stages)
 1. **On-Screen Lab PC QR Pairing (`/pc/[code]` & `/desk/[code]`) + No-Phone TA Approval (ACC):**
@@ -14,10 +14,10 @@ Full-stack real-time practicum queue management and TA triage platform built by 
    - Students without a phone can submit a **No-Phone Check-In Request** (`desk_checkin_requests`), which TAs approve with 1 tap on `/lab-map`.
 2. **60-Second Socratic Hint AI (`/workspace`):**
    - Students choose a lab module (`C++`, `PHP/SQL`, or `Linux`) and paste their compiler/terminal error log.
-   - `gemini-2.5-flash` returns 1 logical guiding question without code spoilers under a strict **4-second timeout SLA** (automatically bypassing into the TA queue if >4s).
+   - `gemini-3.5-flash-lite` returns 1 logical guiding question without code spoilers under a strict **4-second timeout SLA** (automatically bypassing into the TA queue if >4s).
    - 60-second reflection timer with **Self-Resolved** and **Join Queue** actions; seat turns **Yellow (`Hinting`)** on the TA floor map.
 3. **Spatial-Semantic Clustering (`ClusteringService`):**
-   - Queued error logs are embedded via `text-embedding-004` (with deterministic local fallback) and stored in MySQL.
+   - Queued error logs are embedded via `text-embedding-02` (with deterministic local fallback) and stored in MySQL.
    - Nearby tickets satisfying **Manhattan Distance <= 2** and **Cosine Similarity >= 0.80** automatically merge into a single **Cluster** (Purple on the TA floor map).
 4. **Real-Time Mobile TA Floor Map (`/lab-map` & `/lab-map/qr-codes`):**
    - Live 5x10 floor map synced via Laravel Reverb with 6 seat states: **Empty** (Grey), **Active PC** (Green), **Hinting** (Yellow), **Queued** (Red), **Clustered** (Purple), **Claimed** (Blue), plus dashed amber **ACC** badges for pending no-phone requests.
@@ -66,6 +66,6 @@ Or launch all local services together:
 - **Interactive UI/UX Prototype (Simulated Full 6-Stage Preview):** https://labqueue-preview.vercel.app
 
 ## Third-Party Resources & AI Assistance Disclosure
-- **Product AI Integration:** Uses Google Gemini API (`gemini-2.5-flash` for Socratic Hint generation and `text-embedding-004` for semantic clustering vectors) with deterministic local fallbacks when offline or exceeding the 4s SLA.
+- **Product AI Integration:** Uses Google Gemini API (`gemini-3.5-flash-lite` for Socratic Hint generation and `text-embedding-02` for semantic clustering vectors) with deterministic local fallbacks when offline or exceeding the 4s SLA.
 - **Open-Source Libraries:** Next.js, React, Tailwind CSS, shadcn/ui, Radix UI, Lucide Icons, Motion (`motion/react`), React Bits patterns, `qrcode.react`, Laravel, Laravel Reverb, and Pusher/Echo.
 - **Development Assistance:** AI coding assistants were used to accelerate UI scaffolding, boilerplate generation, and refactoring; all architecture decisions, business logic, and end-to-end verification were reviewed and tested by Team AADC.

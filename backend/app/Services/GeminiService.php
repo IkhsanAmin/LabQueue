@@ -42,7 +42,7 @@ class GeminiService
             $response = Http::timeout(3.8)
                 ->connectTimeout(2.0)
                 ->post(
-                    "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={$apiKey}",
+                    "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={$apiKey}",
                     [
                         'systemInstruction' => [
                             'parts' => [['text' => $systemPrompt]],
@@ -63,7 +63,7 @@ class GeminiService
                     return [
                         'timed_out' => false,
                         'hint' => $text,
-                        'source' => 'gemini-2.5-flash',
+                        'source' => 'gemini-3.5-flash-lite',
                     ];
                 }
             }
@@ -84,7 +84,7 @@ class GeminiService
         $text = "Module: {$module}\n{$errorLog}";
 
         if ($apiKey !== '') {
-            foreach (['text-embedding-004', 'gemini-embedding-001'] as $model) {
+            foreach (['text-embedding-02', 'gemini-embedding-001'] as $model) {
                 try {
                     $payload = [
                         'content' => [
