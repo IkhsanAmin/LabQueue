@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="620" viewBox="0 0 1600 620">
+  <defs>
+    <style>
+      .bg { fill: #fafafa; }
+      .card { fill: #ffffff; stroke: #e4e4e7; stroke-width: 1.5; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 800; fill: #09090b; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 500; fill: #52525b; }
+      .kicker { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; fill: #0f766e; }
+      .card-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #09090b; }
+      .card-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 500; fill: #52525b; }
+      .metric-big { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 40px; font-weight: 800; fill: #09090b; }
+      .metric-rose { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 40px; font-weight: 800; fill: #be123c; }
+      .metric-amber { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 40px; font-weight: 800; fill: #b45309; }
+      .label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: #27272a; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; font-weight: 600; fill: #52525b; }
+      .mono-white { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .footer { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 500; fill: #52525b; }
+    </style>
+  </defs>
+
+  <!-- Outer Background -->
+  <rect width="1600" height="620" rx="18" class="bg" />
+  <rect x="1" y="1" width="1598" height="618" rx="18" fill="none" stroke="#e4e4e7" stroke-width="2" />
+
+  <!-- Header -->
+  <text x="44" y="48" class="kicker">FIELD OBSERVATION &amp; STAKEHOLDER DEBRIEF SUMMARY</text>
+  <text x="44" y="80" class="title">Practicum Queue Bottlenecks Across 50-Student Lab Sessions</text>
+  <text x="44" y="104" class="subtitle">Recorded across 3 weekly programming practicums (C++, PHP/SQL, Linux) · 2-3 on-duty TAs per ~50 students · Oct 26 - Nov 6, 2026</text>
+
+  <!-- Pill Badge Top Right -->
+  <rect x="1296" y="34" width="260" height="36" rx="10" fill="#09090b" />
+  <text x="1426" y="57" text-anchor="middle" class="mono-white">4 Lab TAs · 14 IS Students [1][2]</text>
+
+  <!-- CARD 1: Wait Time Baseline vs Target -->
+  <rect x="44" y="132" width="490" height="414" rx="16" class="card" />
+  <text x="72" y="168" class="card-title">1. Second-Hour Desk Wait Time [1]</text>
+  <text x="72" y="190" class="card-sub">Observed baseline vs. LabQueue target</text>
+
+  <text x="72" y="252" class="metric-rose">15-25 min</text>
+  <text x="275" y="248" class="card-sub">avg wait in Hour 2</text>
+
+  <!-- Bar 1: Observed Range (0-25m scale = 434px -> 15m = x:332, 25m = x:506) -->
+  <text x="72" y="302" class="label">Observed Baseline (Manual Hand-Raise)</text>
+  <rect x="72" y="314" width="434" height="32" rx="8" fill="#f4f4f5" />
+  <rect x="72" y="314" width="268" height="32" rx="8" fill="#fda4af" />
+  <rect x="332" y="314" width="174" height="32" rx="8" fill="#be123c" />
+  <text x="494" y="335" text-anchor="end" class="mono-white">15-25 min</text>
+
+  <!-- Bar 2: LabQueue Target -->
+  <text x="72" y="384" class="label">LabQueue Target (Post-Semifinal Pilot)</text>
+  <rect x="72" y="396" width="434" height="32" rx="8" fill="#f4f4f5" />
+  <rect x="72" y="396" width="122" height="32" rx="8" fill="#0f766e" />
+  <text x="184" y="417" text-anchor="end" class="mono-white">&lt; 7 min</text>
+
+  <!-- Scale ticks -->
+  <line x1="72" y1="452" x2="506" y2="452" stroke="#d4d4d8" stroke-width="1" />
+  <text x="72" y="472" class="mono">0m</text>
+  <text x="158" y="472" class="mono">5m</text>
+  <text x="245" y="472" class="mono">10m</text>
+  <text x="332" y="472" class="mono">15m</text>
+  <text x="418" y="472" class="mono">20m</text>
+  <text x="484" y="472" class="mono">25m</text>
+
+  <rect x="72" y="492" width="434" height="34" rx="8" fill="#f0fdfa" stroke="#99f6e4" />
+  <text x="88" y="514" class="card-sub" style="fill:#115e59; font-weight:600;">Ratio: 1 TA handles ~17-25 students concurrently in Hour 2.</text>
+
+  <!-- CARD 2: Repetitive Basic Issues -->
+  <rect x="556" y="132" width="490" height="414" rx="16" class="card" />
+  <text x="584" y="168" class="card-title">2. Repetitive Basic Desk Calls [2]</text>
+  <text x="584" y="190" class="card-sub">Confirmed in debriefs with 4 TAs &amp; 14 students</text>
+
+  <text x="584" y="252" class="metric-amber">&gt;50%</text>
+  <text x="712" y="248" class="card-sub">identical basic issues</text>
+
+  <!-- Proportional Stacked Bar -->
+  <text x="584" y="302" class="label">Breakdown of Desk Support Calls</text>
+  <rect x="584" y="314" width="248" height="42" rx="8" fill="#d97706" />
+  <rect x="838" y="314" width="180" height="42" rx="8" fill="#e4e4e7" />
+  <text x="708" y="340" text-anchor="middle" class="mono-white">&gt;50% Basic / Identical</text>
+  <text x="928" y="340" text-anchor="middle" class="mono">&lt;50% Complex</text>
+
+  <!-- Observed Recurring Examples -->
+  <text x="584" y="394" class="label">Most Common Recurring Issues Observed:</text>
+  <rect x="584" y="408" width="434" height="30" rx="6" fill="#fffbeb" stroke="#fde68a" />
+  <text x="598" y="428" class="mono" style="fill:#78350f;">Linux (OS): chmod +x / octal &amp; Bash if [ ] syntax</text>
+
+  <rect x="584" y="446" width="434" height="30" rx="6" fill="#fffbeb" stroke="#fde68a" />
+  <text x="598" y="466" class="mono" style="fill:#78350f;">C++ (DS): NULL/dangling pointer Segmentation fault</text>
+
+  <rect x="584" y="484" width="434" height="30" rx="6" fill="#fffbeb" stroke="#fde68a" />
+  <text x="598" y="504" class="mono" style="fill:#78350f;">PHP/SQL (DBMS): JOIN, DELIMITER $$, PDO binding</text>
+
+  <!-- CARD 3: Unverified Work Before Session Ends -->
+  <rect x="1068" y="132" width="488" height="414" rx="16" class="card" />
+  <text x="1096" y="168" class="card-title">3. Ran Out of Lab Time [2]</text>
+  <text x="1096" y="190" class="card-sub">Students unable to get final code verification</text>
+
+  <text x="1096" y="252" class="metric-big">11 / 14</text>
+  <text x="1244" y="248" class="card-sub">interviewed students (78.6%)</text>
+
+  <!-- 14-Student Unit Grid (2 rows of 7) -->
+  <text x="1096" y="302" class="label">Each block = 1 interviewed IS undergraduate (n = 14)</text>
+
+  <!-- Row 1: 7 affected (rose) -->
+  <rect x="1096" y="318" width="52" height="52" rx="10" fill="#be123c" />
+  <rect x="1158" y="318" width="52" height="52" rx="10" fill="#be123c" />
+  <rect x="1220" y="318" width="52" height="52" rx="10" fill="#be123c" />
+  <rect x="1282" y="318" width="52" height="52" rx="10" fill="#be123c" />
+  <rect x="1344" y="318" width="52" height="52" rx="10" fill="#be123c" />
+  <rect x="1406" y="318" width="52" height="52" rx="10" fill="#be123c" />
+  <rect x="1468" y="318" width="52" height="52" rx="10" fill="#be123c" />
+
+  <!-- Row 2: 4 affected (rose) + 3 unaffected (zinc) -->
+  <rect x="1096" y="380" width="52" height="52" rx="10" fill="#be123c" />
+  <rect x="1158" y="380" width="52" height="52" rx="10" fill="#be123c" />
+  <rect x="1220" y="380" width="52" height="52" rx="10" fill="#be123c" />
+  <rect x="1282" y="380" width="52" height="52" rx="10" fill="#be123c" />
+  <rect x="1344" y="380" width="52" height="52" rx="10" fill="#e4e4e7" />
+  <rect x="1406" y="380" width="52" height="52" rx="10" fill="#e4e4e7" />
+  <rect x="1468" y="380" width="52" height="52" rx="10" fill="#e4e4e7" />
+
+  <!-- Legend -->
+  <rect x="1096" y="454" width="14" height="14" rx="3" fill="#be123c" />
+  <text x="1118" y="466" class="card-sub">Ran out of time before verification (11)</text>
+  <rect x="1096" y="480" width="14" height="14" rx="3" fill="#e4e4e7" />
+  <text x="1118" y="492" class="card-sub">Verified on time (3)</text>
+
+  <!-- Footer -->
+  <text x="44" y="586" class="footer">Sources: [1] Firsthand floor notes by Team Leader Syahtri Diva across 3 weekly ~50-student labs (Oct 26 - Nov 6, 2026); [2] Post-class debriefs with 4 TAs and 14 IS students (early Nov 2026).</text>
+</svg>

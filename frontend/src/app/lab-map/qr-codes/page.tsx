@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Printer } from "lucide-react";
+import { ArrowLeft, Monitor } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { LabQueueLogo } from "@/components/LabQueueLogo";
 import { Button } from "@/components/ui/button";
@@ -66,11 +66,11 @@ export default function StaffQrCodesPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-zinc-50 text-zinc-950">
-      <header className="border-b border-zinc-800 bg-zinc-950 text-white print:hidden">
+      <header className="border-b border-zinc-800 bg-zinc-950 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <LabQueueLogo size={28} />
-            <span className="text-sm font-extrabold">LabQueue · Desk QR Provisioning</span>
+            <span className="text-sm font-extrabold">LabQueue · Lab PC Monitor Setup</span>
           </div>
           <Button
             asChild
@@ -87,12 +87,13 @@ export default function StaffQrCodesPage() {
       </header>
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
-        <div className="bg-white rounded-2xl border border-zinc-200/90 p-5 flex flex-col lg:flex-row lg:items-end justify-between gap-4 print:hidden">
+        <div className="bg-white rounded-2xl border border-zinc-200/90 p-5 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div className="space-y-1">
-            <h1 className="text-lg font-extrabold text-zinc-950">Static Desk QR Stickers (A1-E10)</h1>
+            <h1 className="text-lg font-extrabold text-zinc-950">
+              Lab PC Monitor Pairing Directory (A1-E10)
+            </h1>
             <p className="text-xs text-zinc-600">
-              Print and place these static stickers on each lab desk. Each QR points to{" "}
-              <code className="font-mono">/desk/[code]</code>.
+              Each Lab PC monitor opens <code className="font-mono">/pc/[code]</code> to display its on-screen pairing QR (like WhatsApp Web). Pin the matching URL on each workstation.
             </p>
           </div>
 
@@ -118,11 +119,6 @@ export default function StaffQrCodesPage() {
                 ))}
               </TabsList>
             </Tabs>
-
-            <Button onClick={() => window.print()}>
-              <Printer className="w-4 h-4 text-teal-400" aria-hidden="true" />
-              Print Sheet
-            </Button>
           </div>
         </div>
 
@@ -154,9 +150,15 @@ export default function StaffQrCodesPage() {
                   />
                 </div>
 
-                <div>
-                  <p className="text-sm font-extrabold text-zinc-950 font-mono">DESK {d.code}</p>
-                  <p className="text-[10px] font-mono text-zinc-600">/desk/{d.code}</p>
+                <div className="space-y-1.5 w-full">
+                  <p className="text-sm font-extrabold text-zinc-950 font-mono">PC {d.code}</p>
+                  <p className="text-[10px] font-mono text-zinc-600">/pc/{d.code}</p>
+                  <Button asChild size="sm" className="w-full h-8 text-[11px]">
+                    <Link href={`/pc/${d.code}`}>
+                      <Monitor className="w-3 h-3 text-teal-400" aria-hidden="true" />
+                      Open Monitor
+                    </Link>
+                  </Button>
                 </div>
               </div>
             );

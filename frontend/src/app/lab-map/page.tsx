@@ -386,7 +386,7 @@ export default function TaLabMapPage() {
               >
                 <Link href="/lab-map/qr-codes">
                   <QrCode className="w-3.5 h-3.5 text-teal-400" aria-hidden="true" />
-                  <span className="hidden sm:inline">QR Stickers</span>
+                  <span className="hidden sm:inline">PC QR Setup</span>
                 </Link>
               </Button>
 
