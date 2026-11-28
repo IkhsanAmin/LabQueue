@@ -8,8 +8,8 @@ Full-stack real-time practicum queue management and TA triage platform built by 
 - **AI Engine:** Google Gemini API (`gemini-2.5-flash` with strict 4s SLA timeout fallback, `text-embedding-004` for semantic vectors)
 
 ## Completed Semifinal MVP Scope (4 Core Stages)
-1. **QR Desk Mapping (`/pc/[code]` & `/desk/[code]`) + No-Phone TA Approval (ACC):**
-   - Students scan the static desk QR via phone (5 seconds) to bind `desk_code`, `row`, and `col` to their Student ID (`NIM`).
+1. **On-Screen Lab PC QR Pairing (`/pc/[code]` & `/desk/[code]`) + No-Phone TA Approval (ACC):**
+   - Each Lab PC monitor displays its own pairing QR on screen at `/pc/[code]` (like WhatsApp Web). Students scan the monitor QR via phone (5 seconds) to bind `desk_code`, `row`, and `col` to their Student ID (`NIM`).
    - Lab PCs automatically unlock into `/workspace` over WebSockets without retyping NIM, and the seat turns **Green (`Active PC`)** on the TA floor map.
    - Students without a phone can submit a **No-Phone Check-In Request** (`desk_checkin_requests`), which TAs approve with 1 tap on `/lab-map`.
 2. **60-Second Socratic Hint AI (`/workspace`):**
@@ -21,7 +21,7 @@ Full-stack real-time practicum queue management and TA triage platform built by 
    - Nearby tickets satisfying **Manhattan Distance <= 2** and **Cosine Similarity >= 0.80** automatically merge into a single **Cluster** (Purple on the TA floor map).
 4. **Real-Time Mobile TA Floor Map (`/lab-map` & `/lab-map/qr-codes`):**
    - Live 5x10 floor map synced via Laravel Reverb with 6 seat states: **Empty** (Grey), **Active PC** (Green), **Hinting** (Yellow), **Queued** (Red), **Clustered** (Purple), **Claimed** (Blue), plus dashed amber **ACC** badges for pending no-phone requests.
-   - 3 concise session KPIs (`Active Queue`, `Avg Wait Time`, `Total Self-Resolved`), Priority Triage Queue, **Claim / On My Way**, **Mark Resolved**, and printable static QR sticker provisioning (`/lab-map/qr-codes`).
+   - 3 concise session KPIs (`Active Queue`, `Avg Wait Time`, `Total Self-Resolved`), Priority Triage Queue, **Claim / On My Way**, **Mark Resolved**, and the **Lab PC Monitor Pairing Directory** (`/lab-map/qr-codes`) to launch `/pc/[code]` on each workstation.
 
 ## Planned Final Day Build Session Tasks (Phase 2)
 - **Peer-Assist Flow:** Early-finisher tab for `Basic` tickets, two-way 4-digit PIN presence verification, and 1-question AI comprehension quiz (`peer_assists` & `mentoring_points` tables).
@@ -62,7 +62,9 @@ Or launch all local services together:
 - **Student Workspace:** `http://localhost:3001/workspace`
 - **TA Console Login:** `http://localhost:3001/staff/login` (Seed credentials: `TA-01` / `labta2026`)
 - **TA Floor Map:** `http://localhost:3001/lab-map`
-- **Printable QR Stickers:** `http://localhost:3001/lab-map/qr-codes`
+- **PC QR Setup Directory:** `http://localhost:3001/lab-map/qr-codes`
+- **Interactive UI/UX Prototype (Simulated Full 6-Stage Preview):** https://labqueue-preview.vercel.app
+- **Semifinal Proposal Draft:** `docs/STACK2026_Semifinal_Proposal.md`
 
 ## Third-Party Resources & AI Assistance Disclosure
 - **Product AI Integration:** Uses Google Gemini API (`gemini-2.5-flash` for Socratic Hint generation and `text-embedding-004` for semantic clustering vectors) with deterministic local fallbacks when offline or exceeding the 4s SLA.
