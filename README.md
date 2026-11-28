@@ -62,9 +62,8 @@ Or launch all local services together:
 - **Student Workspace:** `http://localhost:3001/workspace`
 - **TA Console Login:** `http://localhost:3001/staff/login` (Seed credentials: `TA-01` / `labta2026`)
 - **TA Floor Map:** `http://localhost:3001/lab-map`
-- **PC QR Setup Directory:** `http://localhost:3001/lab-map/qr-codes`
+- **Lab PC Monitor Pairing Directory:** `http://localhost:3001/lab-map/qr-codes`
 - **Interactive UI/UX Prototype (Simulated Full 6-Stage Preview):** https://labqueue-preview.vercel.app
-- **Semifinal Proposal Draft:** `docs/STACK2026_Semifinal_Proposal.md`
 
 ## Third-Party Resources & AI Assistance Disclosure
 - **Product AI Integration:** Uses Google Gemini API (`gemini-2.5-flash` for Socratic Hint generation and `text-embedding-004` for semantic clustering vectors) with deterministic local fallbacks when offline or exceeding the 4s SLA.
