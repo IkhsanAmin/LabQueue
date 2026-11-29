@@ -84,16 +84,14 @@ class GeminiService
         $text = "Module: {$module}\n{$errorLog}";
 
         if ($apiKey !== '') {
-            foreach (['text-embedding-02', 'gemini-embedding-001'] as $model) {
+            foreach (['gemini-embedding-2', 'gemini-embedding-001'] as $model) {
                 try {
                     $payload = [
                         'content' => [
                             'parts' => [['text' => $text]],
                         ],
+                        'outputDimensionality' => 256,
                     ];
-                    if ($model === 'gemini-embedding-001') {
-                        $payload['outputDimensionality'] = 256;
-                    }
 
                     $response = Http::timeout(3.5)
                         ->connectTimeout(2.0)

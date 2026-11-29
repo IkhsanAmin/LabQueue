@@ -386,7 +386,7 @@ export default function StudentWorkspacePage() {
               <CardHeader>
                 <CardTitle>Ask Socratic Hint or Join Queue</CardTitle>
                 <CardDescription>
-                  Select your lab module and paste your compiler or terminal error. Gemini 2.5 Flash returns 1 guiding question within a strict 4s SLA before opening the TA queue.
+                  Select your lab module and paste your compiler or terminal error. Gemini 3.5 Flash Lite returns 1 guiding question within a strict 4s SLA before opening the TA queue.
                 </CardDescription>
               </CardHeader>
               <CardContent>

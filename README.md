@@ -5,7 +5,7 @@ Full-stack real-time practicum queue management and TA triage platform built by 
 ## Tech Stack
 - **Frontend:** Next.js 16 (App Router), TypeScript, Tailwind CSS v4, shadcn/ui, React Bits (`motion/react`), `qrcode.react`, `laravel-echo`, PWA (`manifest.webmanifest`)
 - **Backend:** Laravel 13, MySQL, Laravel Reverb (WebSockets)
-- **AI Engine:** Google Gemini API (`gemini-3.5-flash-lite` with strict 4s SLA timeout fallback, `text-embedding-02` for semantic vectors)
+- **AI Engine:** Google Gemini API (`gemini-3.5-flash-lite` with strict 4s SLA timeout fallback, `gemini-embedding-2` for semantic vectors with `gemini-embedding-001` fallback)
 
 ## Completed Semifinal MVP Scope (4 Core Stages)
 1. **On-Screen Lab PC QR Pairing (`/pc/[code]` & `/desk/[code]`) + No-Phone TA Approval (ACC):**
@@ -17,7 +17,7 @@ Full-stack real-time practicum queue management and TA triage platform built by 
    - `gemini-3.5-flash-lite` returns 1 logical guiding question without code spoilers under a strict **4-second timeout SLA** (automatically bypassing into the TA queue if >4s).
    - 60-second reflection timer with **Self-Resolved** and **Join Queue** actions; seat turns **Yellow (`Hinting`)** on the TA floor map.
 3. **Spatial-Semantic Clustering (`ClusteringService`):**
-   - Queued error logs are embedded via `text-embedding-02` (with deterministic local fallback) and stored in MySQL.
+   - Queued error logs are embedded via `gemini-embedding-2` (with `gemini-embedding-001` and deterministic local fallbacks) and stored in MySQL.
    - Nearby tickets satisfying **Manhattan Distance <= 2** and **Cosine Similarity >= 0.80** automatically merge into a single **Cluster** (Purple on the TA floor map).
 4. **Real-Time Mobile TA Floor Map (`/lab-map` & `/lab-map/qr-codes`):**
    - Live 5x10 floor map synced via Laravel Reverb with 6 seat states: **Empty** (Grey), **Active PC** (Green), **Hinting** (Yellow), **Queued** (Red), **Clustered** (Purple), **Claimed** (Blue), plus dashed amber **ACC** badges for pending no-phone requests.
@@ -30,7 +30,7 @@ Full-stack real-time practicum queue management and TA triage platform built by 
 
 ## Local Setup & Run Instructions
 ### Prerequisites
-- PHP 8.2+, Composer, MySQL 8+ (e.g. XAMPP on `127.0.0.1:3306`), Node.js 20+
+- PHP 8.3+, Composer, MySQL 8+ (e.g. XAMPP on `127.0.0.1:3306`), Node.js 20+
 
 ### 1. Backend (Laravel 13 + Reverb)
 ```bash
@@ -66,6 +66,6 @@ Or launch all local services together:
 - **Interactive UI/UX Prototype (Simulated Full 6-Stage Preview):** https://labqueue-preview.vercel.app
 
 ## Third-Party Resources & AI Assistance Disclosure
-- **Product AI Integration:** Uses Google Gemini API (`gemini-3.5-flash-lite` for Socratic Hint generation and `text-embedding-02` for semantic clustering vectors) with deterministic local fallbacks when offline or exceeding the 4s SLA.
+- **Product AI Integration:** Uses Google Gemini API (`gemini-3.5-flash-lite` for Socratic Hint generation and `gemini-embedding-2` with `gemini-embedding-001` fallback for semantic clustering vectors) plus deterministic local fallbacks when offline or exceeding the 4s SLA.
 - **Open-Source Libraries:** Next.js, React, Tailwind CSS, shadcn/ui, Radix UI, Lucide Icons, Motion (`motion/react`), React Bits patterns, `qrcode.react`, Laravel, Laravel Reverb, and Pusher/Echo.
-- **Development Assistance:** AI coding assistants were used to accelerate UI scaffolding, boilerplate generation, and refactoring; all architecture decisions, business logic, and end-to-end verification were reviewed and tested by Team AADC.
+- **Development & Presentation Assistance:** AI coding assistants were used to accelerate UI scaffolding, boilerplate generation, and refactoring; local voice-cloning synthesis (OmniVoice) from the team leader's own recorded voice sample was used for clear English narration in the 2-minute showcase video. All architecture decisions, field observations, business logic, and end-to-end verification were reviewed and tested by Team AADC.

@@ -162,7 +162,7 @@ export default function LabPcPairingPage() {
               {
                 n: "3",
                 title: "Get 60s Socratic Hints & Spatial-Semantic Clustering",
-                desc: "The local lab server proxies Gemini 2.5 Flash (<4s SLA) while lab PCs stay internet-free.",
+                desc: "The local lab server proxies Gemini 3.5 Flash Lite (<4s SLA) while lab PCs stay internet-free.",
               },
             ].map(item => (
               <div key={item.n} className="flex items-start gap-3">
